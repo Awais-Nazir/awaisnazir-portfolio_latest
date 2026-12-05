@@ -150,6 +150,20 @@ export function ProjectDetailView({
                 )}
               </div>
             </header>
+            {project.slug === "ai-rag-system" && (
+              <aside aria-label="Project update" className="mt-8 rounded-2xl border border-[#f0c276]/30 bg-[#f0c276]/[0.06] p-5 sm:p-6">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#f0c276]">Extended version available</p>
+                    <h2 className="mt-2 text-lg font-semibold text-[#f6f1e9]">This project has evolved into Folio.</h2>
+                    <p className="mt-2 text-sm leading-6 text-[#f6f1e9]/65">Explore the upgraded version and see how this RAG system has grown.</p>
+                  </div>
+                  <Link href="/projects/folio" className="button-primary shrink-0 self-start sm:self-center">
+                    Explore Folio <ArrowUpRight size={16} />
+                  </Link>
+                </div>
+              </aside>
+            )}
             <div className="mt-10 grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
               <aside className="hidden lg:block">
                 <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#17130f]/88 p-4 backdrop-blur">

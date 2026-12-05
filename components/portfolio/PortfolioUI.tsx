@@ -1,12 +1,9 @@
 "use client";
 
-import { ArrowUpRight, LockKeyhole, Radio, Terminal, X, ZoomIn } from "lucide-react";
+import { ArrowUpRight, LockKeyhole, Radio, Terminal } from "lucide-react";
 import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import type { BlogPost, Project, Skill } from "@/lib/portfolio";
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { shouldClosePreviewOnKey } from "@/lib/portfolioInteractions";
 
 export function SectionHeading({ eyebrow, title, body }: { eyebrow: string; title: string; body?: string }) {
   return (
@@ -28,27 +25,9 @@ export function ProjectCard({ project }: { project: Project }) {
       : project.githubStatus === "public"
       ? "Public code"
       : "Details";
-  const [isImageOpen, setImageOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    function handleKeyDown(event: KeyboardEvent) {
-      if (shouldClosePreviewOnKey(event.key)) setImageOpen(false);
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
   return (
     <article className="group surface-card relative flex h-full flex-col overflow-hidden">
-      <button
-        type="button"
-        onClick={() => project.coverImageUrl && setImageOpen(true)}
-        disabled={!project.coverImageUrl}
-        aria-label={project.coverImageUrl ? `Preview ${project.title} project image` : undefined}
-        className="relative z-10 aspect-[16/9] overflow-hidden bg-[radial-gradient(circle_at_20%_15%,rgba(240,194,118,.18),transparent_28%),linear-gradient(135deg,#263747,#121a22)] text-left disabled:cursor-default"
-      >
+      <div className="pointer-events-none relative aspect-[16/9] overflow-hidden bg-[radial-gradient(circle_at_20%_15%,rgba(240,194,118,.18),transparent_28%),linear-gradient(135deg,#263747,#121a22)]">
         {project.coverImageUrl ? (
           <img
             src={project.coverImageUrl}
@@ -67,15 +46,10 @@ export function ProjectCard({ project }: { project: Project }) {
             {access}
           </span>
         </span>
-        {project.coverImageUrl && (
-          <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/35 px-2.5 py-1.5 text-[11px] text-[#f6f1e9]/85 opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-            <ZoomIn size={12} /> Preview image
-          </span>
-        )}
-      </button>
+      </div>
       <Link
         href={`/projects/${project.slug}`}
-        className="absolute inset-x-0 bottom-0 top-[56.25%] z-[1] rounded-b-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0c276]"
+        className="absolute inset-0 z-[1] rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0c276]"
         aria-label={`View ${project.title} project details`}
       />
       <div className="pointer-events-none relative z-10 flex flex-1 flex-col p-5 sm:p-6">
@@ -110,41 +84,6 @@ export function ProjectCard({ project }: { project: Project }) {
           )}
         </div>
       </div>
-      {mounted &&
-        isImageOpen &&
-        project.coverImageUrl &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[100] grid place-items-center bg-[#070605]/92 p-4 backdrop-blur-md sm:p-8"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${project.title} project image`}
-            onClick={() => setImageOpen(false)}
-          >
-            <div
-              className="relative flex max-h-full w-full max-w-[94vw] flex-col items-center"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <img
-                src={project.coverImageUrl}
-                alt={`${project.title} project preview`}
-                className="max-h-[88svh] w-auto max-w-full rounded-2xl border border-white/[0.16] object-contain shadow-[0_30px_80px_rgba(0,0,0,0.6)]"
-              />
-              <button
-                type="button"
-                onClick={() => setImageOpen(false)}
-                className="absolute -right-2 -top-2 grid size-11 place-items-center rounded-full border border-white/15 bg-[#17130f] text-[#f6f1e9] shadow-xl transition hover:border-[#f0c276] hover:text-[#f0c276]"
-                aria-label="Close image preview"
-              >
-                <X size={19} />
-              </button>
-              <p className="mt-4 text-center text-xs text-[#f6f1e9]/60">
-                Press Escape or select close to return to the project.
-              </p>
-            </div>
-          </div>,
-          document.body
-        )}
     </article>
   );
 }
