@@ -1,19 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Space_Mono } from "next/font/google";
+import "./portfolio-fonts.css";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
-});
-
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
-});
 
 export const viewport: Viewport = {
   themeColor: "#100e0b",
@@ -103,8 +91,11 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${manrope.variable} ${spaceMono.variable} dark`}>
+    <html lang="en" className="dark">
       <head>
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/portfolio-fonts/806de4d605d3ad01-s.p.woff2" />
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/portfolio-fonts/8760c4774489e4ba-s.p.woff2" />
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/portfolio-fonts/fc727f226c737876-s.p.woff2" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
