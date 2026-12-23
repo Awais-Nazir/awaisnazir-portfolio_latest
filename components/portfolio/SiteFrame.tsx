@@ -26,10 +26,10 @@ export function SiteFrame({ children }: { children: ReactNode }) {
     return pathname.startsWith(target);
   };
 
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || process.env.VITE_CONTACT_EMAIL;
-  const github = process.env.NEXT_PUBLIC_GITHUB_URL || process.env.VITE_GITHUB_URL;
-  const linkedin = process.env.NEXT_PUBLIC_LINKEDIN_URL || process.env.VITE_LINKEDIN_URL;
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_URL || process.env.VITE_WHATSAPP_URL;
+  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined;
+  const github = process.env.NEXT_PUBLIC_GITHUB_URL || undefined;
+  const linkedin = process.env.NEXT_PUBLIC_LINKEDIN_URL || undefined;
+  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_URL || undefined;
   const portrait = "/images/img2.png";
   const isProjectDetail = /^\/projects\/[^/]+$/.test(pathname);
   const floatingWhatsAppAction =
