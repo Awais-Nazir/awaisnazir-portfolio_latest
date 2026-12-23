@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import "./portfolio-fonts.css";
 import "./globals.css";
@@ -102,7 +103,10 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[#100e0b] text-foreground font-sans">
-        <AppProviders>{children}</AppProviders>
+        {/* Keep page hydration and its recovery separate from the live chat. */}
+        <Suspense fallback={null}>
+          <AppProviders>{children}</AppProviders>
+        </Suspense>
         <script async src="https://app.saswares.com/folio-widget.js" data-folio-bot="2a160c2e-f3c5-4a71-9e1a-c18d3b7e3b04"></script>
       </body>
     </html>
