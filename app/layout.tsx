@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
+import Script from "next/script";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -112,7 +113,7 @@ export default function RootLayout({
       </head>
       <body className="bg-[#100e0b] text-foreground font-sans">
         <AppProviders>{children}</AppProviders>
-        <script src="https://app.saswares.com/folio-widget.js" data-folio-bot="5b52048b-b1b2-4e13-b2a1-01d9eea67c8f" defer></script>
+        <Script src="https://app.saswares.com/folio-widget.js" data-folio-bot="2a160c2e-f3c5-4a71-9e1a-c18d3b7e3b04" strategy="afterInteractive" />
       </body>
     </html>
   );
